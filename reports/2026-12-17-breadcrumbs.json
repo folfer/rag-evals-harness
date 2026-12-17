@@ -1,0 +1,2356 @@
+{
+  "meta": {
+    "date": "2026-12-17T11:55:29.380Z",
+    "RAG API": "http://localhost:3000",
+    "answer model (reported by API)": "deepseek-flash",
+    "judge model": "deepseek-flash",
+    "cases": "39 (33 answerable, 6 unanswerable)"
+  },
+  "summary": {
+    "cases": 39,
+    "errors": 0,
+    "retrieval": {
+      "n": 33,
+      "hitAt1": 0.696969696969697,
+      "hitAt3": 0.8181818181818182,
+      "hitAt6": 0.9090909090909091,
+      "mrr": 0.7752525252525253
+    },
+    "generation": {
+      "n": 33,
+      "correctnessScore": 0.8939393939393939,
+      "correct": 29,
+      "partial": 1,
+      "incorrect": 0,
+      "falseRefusals": 3,
+      "faithfulness": 1,
+      "citedExpectedSection": 1
+    },
+    "refusal": {
+      "n": 6,
+      "correctRefusals": 6,
+      "refusalAccuracy": 1,
+      "falseRefusalRate": 0.09090909090909091
+    },
+    "judgeAgreement": {
+      "n": 14,
+      "accuracy": 1,
+      "kappa": 1
+    },
+    "latency": {
+      "p50Ms": 1082,
+      "p95Ms": 2177
+    },
+    "cost": {
+      "ragUsd": 0.015215604000000008,
+      "judgeUsd": 0.007108751999999999
+    }
+  },
+  "results": [
+    {
+      "id": "q01",
+      "question": "What is the TLS supported-group codepoint registered for X25519MLKEM768?",
+      "answerable": true,
+      "expected": [
+        {
+          "rfc": 10024,
+          "section": "7.1"
+        }
+      ],
+      "reference": "4588, i.e. 0x11EC.",
+      "answer": "I don't know",
+      "refused": true,
+      "citations": [],
+      "retrieved": [
+        {
+          "rfc": 10024,
+          "section": "2"
+        },
+        {
+          "rfc": 10024,
+          "section": "4.2"
+        },
+        {
+          "rfc": 10024,
+          "section": "4.1"
+        },
+        {
+          "rfc": 10024,
+          "section": "4.3"
+        },
+        {
+          "rfc": 10024,
+          "section": "7.4"
+        },
+        {
+          "rfc": 9954,
+          "section": "1.1"
+        }
+      ],
+      "rank": null,
+      "citedExpected": false,
+      "verdict": null,
+      "latencyMs": 1108,
+      "ragCostUsd": 0.000380172,
+      "judgeCostUsd": 0
+    },
+    {
+      "id": "q02",
+      "question": "In X25519MLKEM768, which shared secret comes first in the concatenation?",
+      "answerable": true,
+      "expected": [
+        {
+          "rfc": 10024,
+          "section": "4.3"
+        },
+        {
+          "rfc": 10024,
+          "section": "5"
+        }
+      ],
+      "reference": "The ML-KEM shared secret comes first, followed by the X25519 shared secret (64 bytes in total, 32 bytes each).",
+      "answer": "In X25519MLKEM768, the ML-KEM shared secret comes first, followed by the X25519 shared secret [1]. This ordering is intentional: the ML-KEM shared secret is placed first so that the ML-KEM implementation must be FIPS-certified [5].",
+      "refused": false,
+      "citations": [
+        {
+          "rfc": 10024,
+          "section": "4.3"
+        },
+        {
+          "rfc": 10024,
+          "section": "5"
+        }
+      ],
+      "retrieved": [
+        {
+          "rfc": 10024,
+          "section": "4.3"
+        },
+        {
+          "rfc": 9954,
+          "section": "3.3"
+        },
+        {
+          "rfc": 10024,
+          "section": "4.2"
+        },
+        {
+          "rfc": 10024,
+          "section": "4.1"
+        },
+        {
+          "rfc": 10024,
+          "section": "5"
+        },
+        {
+          "rfc": 9954,
+          "section": "3.2"
+        }
+      ],
+      "rank": 1,
+      "citedExpected": true,
+      "verdict": {
+        "correctness": "correct",
+        "faithful": true,
+        "reasoning": "The candidate correctly states that the ML-KEM shared secret comes first, followed by the X25519 shared secret, matching the reference. The additional claim about FIPS certification is directly supported by passage [2]."
+      },
+      "latencyMs": 1098,
+      "ragCostUsd": 0.00032598,
+      "judgeCostUsd": 0.00028400400000000003
+    },
+    {
+      "id": "q03",
+      "question": "Why is the ML-KEM secret placed first in X25519MLKEM768 but the ECDHE secret placed first in SecP256r1MLKEM768?",
+      "answerable": true,
+      "expected": [
+        {
+          "rfc": 10024,
+          "section": "5"
+        }
+      ],
+      "reference": "For FIPS compliance: NIST SP 800-56Cr2 approves HKDF over two shared secrets when the first comes from a FIPS-approved key-establishment scheme. Certified ECDHE on NIST curves goes first in the NIST-curve groups, while in X25519MLKEM768 ML-KEM goes first, so its ML-KEM implementation must be certified.",
+      "answer": "Because FIPS-approved key derivation (HKDF with two distinct shared secrets) requires the first shared secret to be computed by a FIPS-approved key-establishment scheme [2]. For SecP256r1MLKEM768 and SecP384r1MLKEM1024, the ECDHE implementation must be certified while ML-KEM does not require certification, so the ECDHE secret is placed first [2]. In contrast, for X25519MLKEM768, the ML-KEM implementation must be certified, so the ML-KEM shared secret is placed first [2].",
+      "refused": false,
+      "citations": [
+        {
+          "rfc": 10024,
+          "section": "5"
+        }
+      ],
+      "retrieved": [
+        {
+          "rfc": 10024,
+          "section": "4.3"
+        },
+        {
+          "rfc": 10024,
+          "section": "5"
+        },
+        {
+          "rfc": 10024,
+          "section": "4.1"
+        },
+        {
+          "rfc": 10024,
+          "section": "4.2"
+        },
+        {
+          "rfc": 9954,
+          "section": "3.3"
+        },
+        {
+          "rfc": 9954,
+          "section": "4"
+        }
+      ],
+      "rank": 2,
+      "citedExpected": true,
+      "verdict": {
+        "correctness": "correct",
+        "faithful": true,
+        "reasoning": "The candidate correctly explains the FIPS/HKDF ordering rule and the resulting certification requirements for each group, matching the reference and supported by passage [1]."
+      },
+      "latencyMs": 1092,
+      "ragCostUsd": 0.000645972,
+      "judgeCostUsd": 0.000253236
+    },
+    {
+      "id": "q04",
+      "question": "How large is the client key share for X25519MLKEM768?",
+      "answerable": true,
+      "expected": [
+        {
+          "rfc": 10024,
+          "section": "4.1"
+        }
+      ],
+      "reference": "1216 bytes: the 1184-byte ML-KEM-768 encapsulation key followed by the 32-byte X25519 share.",
+      "answer": "The client key share for X25519MLKEM768 is 1216 bytes: 1184 bytes for the ML-KEM-768 encapsulation key plus 32 bytes for the X25519 ephemeral share [1].",
+      "refused": false,
+      "citations": [
+        {
+          "rfc": 10024,
+          "section": "4.1"
+        }
+      ],
+      "retrieved": [
+        {
+          "rfc": 10024,
+          "section": "4.1"
+        },
+        {
+          "rfc": 10024,
+          "section": "4.2"
+        },
+        {
+          "rfc": 10024,
+          "section": "4.3"
+        },
+        {
+          "rfc": 9954,
+          "section": "4"
+        },
+        {
+          "rfc": 9954,
+          "section": "3.2"
+        },
+        {
+          "rfc": 9954,
+          "section": "3.2"
+        }
+      ],
+      "rank": 1,
+      "citedExpected": true,
+      "verdict": {
+        "correctness": "correct",
+        "faithful": true,
+        "reasoning": "The candidate states the exact size (1216 bytes) and the correct breakdown (1184-byte ML-KEM-768 encapsulation key plus 32-byte X25519 share), matching the reference and supported by the cited passage."
+      },
+      "latencyMs": 917,
+      "ragCostUsd": 0.00029868,
+      "judgeCostUsd": 0.000252036
+    },
+    {
+      "id": "q05",
+      "question": "What is the size of the server key share for SecP256r1MLKEM768?",
+      "answerable": true,
+      "expected": [
+        {
+          "rfc": 10024,
+          "section": "4.2"
+        }
+      ],
+      "reference": "1153 bytes: a 65-byte secp256r1 share plus a 1088-byte ML-KEM ciphertext.",
+      "answer": "The server key share for SecP256r1MLKEM768 is 1153 bytes: 1088 bytes for the ML-KEM part and 65 bytes for the secp256r1 part [1].",
+      "refused": false,
+      "citations": [
+        {
+          "rfc": 10024,
+          "section": "4.2"
+        }
+      ],
+      "retrieved": [
+        {
+          "rfc": 10024,
+          "section": "4.2"
+        },
+        {
+          "rfc": 10024,
+          "section": "4.1"
+        },
+        {
+          "rfc": 10024,
+          "section": "4.3"
+        },
+        {
+          "rfc": 9954,
+          "section": "4"
+        },
+        {
+          "rfc": 9958,
+          "section": "12"
+        },
+        {
+          "rfc": 9958,
+          "section": "9"
+        }
+      ],
+      "rank": 1,
+      "citedExpected": true,
+      "verdict": {
+        "correctness": "correct",
+        "faithful": true,
+        "reasoning": "The candidate states the correct total of 1153 bytes with the correct 1088-byte ML-KEM and 65-byte secp256r1 components, matching the reference and the cited passage."
+      },
+      "latencyMs": 935,
+      "ragCostUsd": 0.00034758,
+      "judgeCostUsd": 0.00012083999999999999
+    },
+    {
+      "id": "q06",
+      "question": "How long is the shared secret for SecP384r1MLKEM1024?",
+      "answerable": true,
+      "expected": [
+        {
+          "rfc": 10024,
+          "section": "4.3"
+        }
+      ],
+      "reference": "80 bytes: 48 bytes from ECDHE (secp384r1) and 32 bytes from ML-KEM.",
+      "answer": "The shared secret for SecP384r1MLKEM1024 is 80 bytes: 48 bytes for the ECDHE part and 32 bytes for the ML-KEM part [1].",
+      "refused": false,
+      "citations": [
+        {
+          "rfc": 10024,
+          "section": "4.3"
+        }
+      ],
+      "retrieved": [
+        {
+          "rfc": 10024,
+          "section": "4.3"
+        },
+        {
+          "rfc": 9954,
+          "section": "3.3"
+        },
+        {
+          "rfc": 10024,
+          "section": "4.2"
+        },
+        {
+          "rfc": 10024,
+          "section": "4.1"
+        },
+        {
+          "rfc": 9954,
+          "section": "6"
+        },
+        {
+          "rfc": 10024,
+          "section": "5"
+        }
+      ],
+      "rank": 1,
+      "citedExpected": true,
+      "verdict": {
+        "correctness": "correct",
+        "faithful": true,
+        "reasoning": "The candidate states the exact 80-byte total with 48-byte ECDHE and 32-byte ML-KEM parts, matching the reference and the cited RFC passage."
+      },
+      "latencyMs": 1168,
+      "ragCostUsd": 0.00012282,
+      "judgeCostUsd": 0.00010644
+    },
+    {
+      "id": "q07",
+      "question": "Which pre-standard Kyber codepoints are obsoleted by RFC 10024?",
+      "answerable": true,
+      "expected": [
+        {
+          "rfc": 10024,
+          "section": "7.4"
+        }
+      ],
+      "reference": "X25519Kyber768Draft00 (25497) and SecP256r1Kyber768Draft00 (25498); their Recommended field was changed to 'D'.",
+      "answer": "X25519Kyber768Draft00 (25497) and SecP256r1Kyber768Draft00 (25498) [1].",
+      "refused": false,
+      "citations": [
+        {
+          "rfc": 10024,
+          "section": "7.4"
+        }
+      ],
+      "retrieved": [
+        {
+          "rfc": 10024,
+          "section": "7.4"
+        },
+        {
+          "rfc": 10024,
+          "section": "7.3"
+        },
+        {
+          "rfc": 10024,
+          "section": "7.2"
+        },
+        {
+          "rfc": 10024,
+          "section": "7.1"
+        },
+        {
+          "rfc": 9958,
+          "section": "5"
+        },
+        {
+          "rfc": 10024,
+          "section": "1"
+        }
+      ],
+      "rank": 1,
+      "citedExpected": true,
+      "verdict": {
+        "correctness": "correct",
+        "faithful": true,
+        "reasoning": "The candidate names both obsoleted codepoints with correct numbers, matching the reference; the omitted Recommended='D' detail is extra, not a contradiction."
+      },
+      "latencyMs": 2177,
+      "ragCostUsd": 0.0002733,
+      "judgeCostUsd": 0.00015663599999999998
+    },
+    {
+      "id": "q08",
+      "question": "Which of the three hybrid ML-KEM groups is marked as Recommended in the IANA TLS Supported Groups registry?",
+      "answerable": true,
+      "expected": [
+        {
+          "rfc": 10024,
+          "section": "7.1"
+        },
+        {
+          "rfc": 10024,
+          "section": "7.2"
+        },
+        {
+          "rfc": 10024,
+          "section": "7.3"
+        }
+      ],
+      "reference": "Only X25519MLKEM768 is Recommended (Y); SecP256r1MLKEM768 and SecP384r1MLKEM1024 are marked N. All three are DTLS-OK.",
+      "answer": "I don't know",
+      "refused": true,
+      "citations": [],
+      "retrieved": [
+        {
+          "rfc": 10024,
+          "section": "2"
+        },
+        {
+          "rfc": 9954,
+          "section": "5"
+        },
+        {
+          "rfc": 10024,
+          "section": "5"
+        },
+        {
+          "rfc": 9958,
+          "section": "9.3"
+        },
+        {
+          "rfc": 10024,
+          "section": "7"
+        },
+        {
+          "rfc": 9794,
+          "section": "5"
+        }
+      ],
+      "rank": null,
+      "citedExpected": false,
+      "verdict": null,
+      "latencyMs": 32041,
+      "ragCostUsd": 0.00005688,
+      "judgeCostUsd": 0
+    },
+    {
+      "id": "q09",
+      "question": "What must a TLS server check on the client's ML-KEM encapsulation key, and what happens if the check fails?",
+      "answerable": true,
+      "expected": [
+        {
+          "rfc": 10024,
+          "section": "4.2"
+        }
+      ],
+      "reference": "The server must perform the encapsulation key check from Section 7.2 of FIPS 203 and abort with an illegal_parameter alert if it fails.",
+      "answer": "The server MUST perform the encapsulation key check described in Section 7.2 of [NIST-FIPS-203] on the client's encapsulation key, and abort with an illegal_parameter alert if it fails [1].",
+      "refused": false,
+      "citations": [
+        {
+          "rfc": 10024,
+          "section": "4.2"
+        }
+      ],
+      "retrieved": [
+        {
+          "rfc": 10024,
+          "section": "4.2"
+        },
+        {
+          "rfc": 9958,
+          "section": "9"
+        },
+        {
+          "rfc": 9958,
+          "section": "9.1"
+        },
+        {
+          "rfc": 9954,
+          "section": "2"
+        },
+        {
+          "rfc": 10024,
+          "section": "4.1"
+        },
+        {
+          "rfc": 9954,
+          "section": "2"
+        }
+      ],
+      "rank": 1,
+      "citedExpected": true,
+      "verdict": {
+        "correctness": "correct",
+        "faithful": true,
+        "reasoning": "The candidate restates the reference exactly: the server must perform the FIPS 203 Section 7.2 encapsulation key check and abort with an illegal_parameter alert on failure. The cited passage supports both claims."
+      },
+      "latencyMs": 1236,
+      "ragCostUsd": 0.000503472,
+      "judgeCostUsd": 0.00012414
+    },
+    {
+      "id": "q10",
+      "question": "Why is ML-KEM's encapsulation randomness a concern when the random number generator is insecure?",
+      "answerable": true,
+      "expected": [
+        {
+          "rfc": 10024,
+          "section": "6"
+        }
+      ],
+      "reference": "The encapsulation randomness m is encrypted to the client and recovered exactly during decapsulation, so RNG output is disclosed to the peer; with an insecure RNG this can help an attacker compromise the RNG state (as in the Dual EC TLS attacks).",
+      "answer": "Because the encapsulation randomness m is drawn from the random bit generator and encrypted, then recovered exactly by the client during decapsulation, any information m carries about the generator's other outputs is also exposed to the client [2]. More generally, disclosure of an insecure RNG's output in TLS can compromise the RNG's state, and m in ML-KEM is an additional place where RNG output is disclosed to an active attacker [1]. If the same insecure RNG is used by both algorithms, disclosure of state by one also affects the other's security [1].",
+      "refused": false,
+      "citations": [
+        {
+          "rfc": 10024,
+          "section": "6"
+        },
+        {
+          "rfc": 10024,
+          "section": "6"
+        }
+      ],
+      "retrieved": [
+        {
+          "rfc": 10024,
+          "section": "6"
+        },
+        {
+          "rfc": 10024,
+          "section": "6"
+        },
+        {
+          "rfc": 10024,
+          "section": "1"
+        },
+        {
+          "rfc": 9954,
+          "section": "6"
+        },
+        {
+          "rfc": 9954,
+          "section": "2"
+        },
+        {
+          "rfc": 9958,
+          "section": "9"
+        }
+      ],
+      "rank": 1,
+      "citedExpected": true,
+      "verdict": {
+        "correctness": "correct",
+        "faithful": true,
+        "reasoning": "The candidate states that m is drawn from the RNG, encrypted, and recovered exactly by the client during decapsulation, exposing RNG output to the peer, and that disclosure of an insecure RNG's output can compromise its state—matching the reference's key facts. All claims are supported by the cited passages."
+      },
+      "latencyMs": 1384,
+      "ragCostUsd": 0.0005114039999999999,
+      "judgeCostUsd": 0.00034713599999999995
+    },
+    {
+      "id": "q11",
+      "question": "What is the primary goal of a hybrid key exchange mechanism?",
+      "answerable": true,
+      "expected": [
+        {
+          "rfc": 9954,
+          "section": "1.4"
+        },
+        {
+          "rfc": 9954,
+          "section": "6"
+        },
+        {
+          "rfc": 9958,
+          "section": "13.1"
+        }
+      ],
+      "reference": "To establish a shared secret that remains secure as long as at least one of the component key exchange mechanisms remains unbroken.",
+      "answer": "The primary goal of a hybrid key exchange mechanism is to facilitate the establishment of a shared secret that remains secure as long as one of the component key exchange mechanisms remains unbroken [1].",
+      "refused": false,
+      "citations": [
+        {
+          "rfc": 9954,
+          "section": "1.4"
+        }
+      ],
+      "retrieved": [
+        {
+          "rfc": 9954,
+          "section": "1.4"
+        },
+        {
+          "rfc": 9954,
+          "section": "1.1"
+        },
+        {
+          "rfc": 9958,
+          "section": "15.4"
+        },
+        {
+          "rfc": 9958,
+          "section": "15.4"
+        },
+        {
+          "rfc": 9958,
+          "section": "9"
+        },
+        {
+          "rfc": 9954,
+          "section": "3.2"
+        }
+      ],
+      "rank": 1,
+      "citedExpected": true,
+      "verdict": {
+        "correctness": "correct",
+        "faithful": true,
+        "reasoning": "The candidate restates the reference's key fact exactly, and the claim is directly supported by passage [1]."
+      },
+      "latencyMs": 864,
+      "ragCostUsd": 0.000188112,
+      "judgeCostUsd": 0.000103872
+    },
+    {
+      "id": "q12",
+      "question": "What is harvest-now-decrypt-later and how does hybrid key exchange help against it?",
+      "answerable": true,
+      "expected": [
+        {
+          "rfc": 9954,
+          "section": "1.2"
+        },
+        {
+          "rfc": 9958,
+          "section": "7"
+        },
+        {
+          "rfc": 9958,
+          "section": "13.1"
+        }
+      ],
+      "reference": "An adversary records encrypted traffic today and decrypts it later once a cryptographically relevant quantum computer (or other breakthrough) exists. Hybrid key exchange adds post-quantum protection against this retroactive decryption without abandoning traditional algorithms.",
+      "answer": "Harvest-now-decrypt-later (HNDL) is the threat of retroactive decryption: if a cryptographic assumption is broken by a quantum computer or other breakthrough, an adversary who passively recorded handshakes and encrypted communications can decrypt them retroactively [4]. Hybrid key exchange performs both a classical and a post-quantum key exchange in parallel, providing security redundancy against weaknesses in PQC algorithms and enabling potential security against retroactive decryption without fully abandoning traditional cryptosystems [6][4]. In a PQ/T hybrid, if the traditional algorithm is later broken by CRQCs, the PQ portion—assuming it remains secure—prevents later decryption (HNDL); conversely, the traditional algorithm prevents immediate \"harvest now, decrypt now\" if the PQ portion has a flaw [1]. The shared secret remains secure as long as at least one component remains unbroken [2][3].",
+      "refused": false,
+      "citations": [
+        {
+          "rfc": 9958,
+          "section": "13.1"
+        },
+        {
+          "rfc": 9954,
+          "section": "1.1"
+        },
+        {
+          "rfc": 9954,
+          "section": "1.4"
+        },
+        {
+          "rfc": 9954,
+          "section": "1.2"
+        },
+        {
+          "rfc": 9958,
+          "section": "15.4"
+        }
+      ],
+      "retrieved": [
+        {
+          "rfc": 9958,
+          "section": "13.1"
+        },
+        {
+          "rfc": 9954,
+          "section": "1.1"
+        },
+        {
+          "rfc": 9954,
+          "section": "1.4"
+        },
+        {
+          "rfc": 9954,
+          "section": "1.2"
+        },
+        {
+          "rfc": 9958,
+          "section": "15.4"
+        },
+        {
+          "rfc": 9958,
+          "section": "15.4"
+        }
+      ],
+      "rank": 1,
+      "citedExpected": true,
+      "verdict": {
+        "correctness": "correct",
+        "faithful": true,
+        "reasoning": "The candidate accurately defines HNDL as retroactive decryption of passively recorded traffic and explains that hybrid key exchange combines classical and post-quantum algorithms so the shared secret stays secure if at least one component remains unbroken, matching the reference. All claims are supported by the cited passages."
+      },
+      "latencyMs": 1308,
+      "ragCostUsd": 0.000389676,
+      "judgeCostUsd": 0.000537936
+    },
+    {
+      "id": "q13",
+      "question": "How are hybrid public keys and ciphertexts carried in the TLS 1.3 key_share extension?",
+      "answerable": true,
+      "expected": [
+        {
+          "rfc": 9954,
+          "section": "3.2"
+        }
+      ],
+      "reference": "With the concatenation approach: the component values are concatenated directly into a single key_exchange field, with no extra encoding or length fields, fixed lengths, and in the order the NamedGroup defines.",
+      "answer": "In TLS 1.3, a KEM public key or ciphertext is carried as a KeyShareEntry, whose `key_exchange` field is an opaque byte string [1]. For a hybrid key exchange, the `key_exchange` field is the concatenation of the `key_exchange` field for each constituent algorithm [1]. The values are directly concatenated, without additional encoding or length fields, and the representation and length of elements MUST be fixed once the algorithm is fixed [1]. The order of shares in the concatenation MUST match the order of algorithms indicated in the NamedGroup definition [1]. Client shares are listed in descending order of client preference, and the server selects one algorithm and sends its corresponding share [1].",
+      "refused": false,
+      "citations": [
+        {
+          "rfc": 9954,
+          "section": "3.2"
+        }
+      ],
+      "retrieved": [
+        {
+          "rfc": 9954,
+          "section": "3.2"
+        },
+        {
+          "rfc": 9954,
+          "section": "1.4"
+        },
+        {
+          "rfc": 9954,
+          "section": "4"
+        },
+        {
+          "rfc": 9958,
+          "section": "13.1"
+        },
+        {
+          "rfc": 9954,
+          "section": "3.2"
+        },
+        {
+          "rfc": 9958,
+          "section": "13.3.3"
+        }
+      ],
+      "rank": 1,
+      "citedExpected": true,
+      "verdict": {
+        "correctness": "correct",
+        "faithful": true,
+        "reasoning": "The candidate states the concatenation approach with no extra encoding or length fields, fixed element lengths, and ordering matching the NamedGroup definition, all supported by the passage and consistent with the reference."
+      },
+      "latencyMs": 1064,
+      "ragCostUsd": 0.0007428,
+      "judgeCostUsd": 0.000252936
+    },
+    {
+      "id": "q14",
+      "question": "How is the hybrid shared secret inserted into the TLS 1.3 key schedule?",
+      "answerable": true,
+      "expected": [
+        {
+          "rfc": 9954,
+          "section": "3.3"
+        }
+      ],
+      "reference": "The component shared secrets are concatenated and the result is used in place of the (EC)DHE shared secret as input to HKDF-Extract that produces the Handshake Secret.",
+      "answer": "The two shared secrets are concatenated together and used as the shared secret in the existing TLS 1.3 key schedule [1]. Specifically, for a NamedGroup MyECDHMyPQKEM, the shared secret is calculated as concatenated_shared_secret = MyECDH.shared_secret || MyPQKEM.shared_secret and inserted into the TLS 1.3 key schedule in place of the (EC)DHE shared secret [1]. No additional structure (length fields) is added in the concatenation procedure, since the shared secret output length is fixed for a specific elliptic curve or parameter set [1]. The concatenated shared secret is fed into HKDF-Extract to produce the Handshake Secret [1].",
+      "refused": false,
+      "citations": [
+        {
+          "rfc": 9954,
+          "section": "3.3"
+        }
+      ],
+      "retrieved": [
+        {
+          "rfc": 9954,
+          "section": "3.3"
+        },
+        {
+          "rfc": 9954,
+          "section": "1.4"
+        },
+        {
+          "rfc": 9958,
+          "section": "13.1"
+        },
+        {
+          "rfc": 9958,
+          "section": "13.1"
+        },
+        {
+          "rfc": 9958,
+          "section": "13.3.3"
+        },
+        {
+          "rfc": 9954,
+          "section": "2"
+        }
+      ],
+      "rank": 1,
+      "citedExpected": true,
+      "verdict": {
+        "correctness": "correct",
+        "faithful": true,
+        "reasoning": "The candidate states the concatenation of the two shared secrets is used in place of the (EC)DHE shared secret and fed into HKDF-Extract to produce the Handshake Secret, matching the reference. All claims are supported by the cited RFC 9954 passage."
+      },
+      "latencyMs": 1244,
+      "ragCostUsd": 0.000244716,
+      "judgeCostUsd": 0.000288036
+    },
+    {
+      "id": "q15",
+      "question": "Why should public keys, ciphertexts and shared secrets in hybrid key exchange be fixed length?",
+      "answerable": true,
+      "expected": [
+        {
+          "rfc": 9954,
+          "section": "6"
+        },
+        {
+          "rfc": 9954,
+          "section": "3.2"
+        }
+      ],
+      "reference": "Variable-length secrets are dangerous: hashing secrets of different lengths can create timing side channels (e.g., Lucky Thirteen, Raccoon) and risks appear if the hash is not collision resistant; otherwise a length prefix or other injective encoding would be needed.",
+      "answer": "Because the concatenation approach omits any encoding or length fields, so the representation and length of each element MUST be fixed once the algorithm is fixed [2]. This lets the hybrid shared secret be formed by direct concatenation and inserted into the TLS 1.3 key schedule without additional structure [5]. Fixed lengths also underpin the security analysis: under the assumption that shared secrets are fixed length once the combination is fixed, the construction corresponds to the dual-PRF combiner, shown to preserve security if the hash is a dual-PRF [1]. The document assumes fixed lengths for public keys, ciphertexts, and shared secrets, which holds for ML-KEM [1].",
+      "refused": false,
+      "citations": [
+        {
+          "rfc": 9954,
+          "section": "6"
+        },
+        {
+          "rfc": 9954,
+          "section": "3.2"
+        },
+        {
+          "rfc": 9954,
+          "section": "3.3"
+        }
+      ],
+      "retrieved": [
+        {
+          "rfc": 9954,
+          "section": "6"
+        },
+        {
+          "rfc": 9954,
+          "section": "3.2"
+        },
+        {
+          "rfc": 9954,
+          "section": "1.4"
+        },
+        {
+          "rfc": 9954,
+          "section": "4"
+        },
+        {
+          "rfc": 9954,
+          "section": "3.3"
+        },
+        {
+          "rfc": 9958,
+          "section": "15.4"
+        }
+      ],
+      "rank": 1,
+      "citedExpected": true,
+      "verdict": {
+        "correctness": "partial",
+        "faithful": true,
+        "reasoning": "The candidate correctly explains that fixed lengths allow direct concatenation without length fields and support the dual-PRF security analysis, but it omits the reference's main rationale: variable-length secrets create timing side channels and collision-resistance risks."
+      },
+      "latencyMs": 1321,
+      "ragCostUsd": 0.000646836,
+      "judgeCostUsd": 0.000463236
+    },
+    {
+      "id": "q16",
+      "question": "Why can't Classic McEliece be used directly as a hybrid component in a TLS 1.3 key share?",
+      "answerable": true,
+      "expected": [
+        {
+          "rfc": 9954,
+          "section": "4"
+        }
+      ],
+      "reference": "The key_exchange field is limited to 2^16-1 bytes, and Classic McEliece's smallest parameter set has a 261,120-byte public key.",
+      "answer": "Classic McEliece's smallest parameter set has a public key size of 261,120 bytes, but the key_exchange field in the KeyShareEntry struct limits public keys and ciphertexts to 2^16-1 bytes [3]. Therefore it exceeds the TLS constraint, unlike ML-KEM parameter sets, which fall within the limits [3].",
+      "refused": false,
+      "citations": [
+        {
+          "rfc": 9954,
+          "section": "4"
+        }
+      ],
+      "retrieved": [
+        {
+          "rfc": 9954,
+          "section": "1.4"
+        },
+        {
+          "rfc": 9958,
+          "section": "13.3.3"
+        },
+        {
+          "rfc": 9954,
+          "section": "4"
+        },
+        {
+          "rfc": 9958,
+          "section": "13.1"
+        },
+        {
+          "rfc": 9954,
+          "section": "3.2"
+        },
+        {
+          "rfc": 9954,
+          "section": "1.1"
+        }
+      ],
+      "rank": 3,
+      "citedExpected": true,
+      "verdict": {
+        "correctness": "correct",
+        "faithful": true,
+        "reasoning": "The candidate states both key facts: the 2^16-1 byte key_exchange limit and Classic McEliece's 261,120-byte smallest public key, and correctly concludes it exceeds the TLS constraint. All claims are supported by passage [1]."
+      },
+      "latencyMs": 1082,
+      "ragCostUsd": 0.00048487199999999996,
+      "judgeCostUsd": 0.000266136
+    },
+    {
+      "id": "q17",
+      "question": "What happens if a client offers both SecP256r1MLKEM768 and X25519MLKEM768 key shares in one ClientHello?",
+      "answerable": true,
+      "expected": [
+        {
+          "rfc": 9954,
+          "section": "4"
+        }
+      ],
+      "reference": "It sends duplicate data: two ML-KEM-768 public keys, one inside each combination's key share.",
+      "answer": "If a client offers both SecP256r1MLKEM768 and X25519MLKEM768, it ends up sending two ML-KEM-768 public keys, since the KeyShareEntry for each combination contains its own copy of an ML-KEM-768 key [4]. This duplication may be more problematic for post-quantum algorithms with larger public keys [4].",
+      "refused": false,
+      "citations": [
+        {
+          "rfc": 9954,
+          "section": "4"
+        }
+      ],
+      "retrieved": [
+        {
+          "rfc": 10024,
+          "section": "4.1"
+        },
+        {
+          "rfc": 10024,
+          "section": "4.2"
+        },
+        {
+          "rfc": 9954,
+          "section": "3.2"
+        },
+        {
+          "rfc": 9954,
+          "section": "4"
+        },
+        {
+          "rfc": 10024,
+          "section": "4.3"
+        },
+        {
+          "rfc": 9954,
+          "section": "3.2"
+        }
+      ],
+      "rank": 4,
+      "citedExpected": true,
+      "verdict": {
+        "correctness": "correct",
+        "faithful": true,
+        "reasoning": "The candidate states the key fact that offering both combinations results in two ML-KEM-768 public keys, matching the reference, and its claims are directly supported by passage [1]."
+      },
+      "latencyMs": 939,
+      "ragCostUsd": 0.00052974,
+      "judgeCostUsd": 0.000245136
+    },
+    {
+      "id": "q18",
+      "question": "Why must a KEM used for hybrid key exchange in TLS 1.3 be secure under public key reuse?",
+      "answerable": true,
+      "expected": [
+        {
+          "rfc": 9954,
+          "section": "2"
+        },
+        {
+          "rfc": 9954,
+          "section": "6"
+        }
+      ],
+      "reference": "TLS 1.3 allows ephemeral key shares to be reused, so the KEM must be IND-CCA2 secure or use a Fujisaki-Okamoto-style transform; IND-CPA-only lattice KEMs can have the private key recovered after a few thousand samples.",
+      "answer": "Because TLS 1.3 does not require ephemeral public keys to be used in only a single key exchange session—some implementations may reuse them, at the cost of limited forward secrecy—any KEM used in this manner MUST explicitly be designed to be secure if the public key is reused [1]. For generic KEMs, this means satisfying IND-CCA2 security or applying a transform like Fujisaki-Okamoto [1]. ML-KEM has such security properties, whereas some IND-CPA-secure post-quantum KEMs are completely insecure under public key reuse, e.g., some lattice-based ones are vulnerable to private key recovery after a few thousand samples [3]. Implementations that do reuse KEM public keys MUST respect any reuse bounds in the KEM specification or subsequent analyses, and MUST NOT reuse randomness in ciphertext generation [1].",
+      "refused": false,
+      "citations": [
+        {
+          "rfc": 9954,
+          "section": "2"
+        },
+        {
+          "rfc": 9954,
+          "section": "6"
+        }
+      ],
+      "retrieved": [
+        {
+          "rfc": 9954,
+          "section": "2"
+        },
+        {
+          "rfc": 9958,
+          "section": "13.3.3"
+        },
+        {
+          "rfc": 9954,
+          "section": "6"
+        },
+        {
+          "rfc": 9958,
+          "section": "9"
+        },
+        {
+          "rfc": 9958,
+          "section": "15.4"
+        },
+        {
+          "rfc": 9954,
+          "section": "1.1"
+        }
+      ],
+      "rank": 1,
+      "citedExpected": true,
+      "verdict": {
+        "correctness": "correct",
+        "faithful": true,
+        "reasoning": "The candidate states all key facts: TLS 1.3 permits ephemeral public key reuse, so the KEM must be secure under reuse via IND-CCA2 or a Fujisaki-Okamoto transform, and IND-CPA-only lattice KEMs can suffer private key recovery after a few thousand samples. All claims are supported by the cited passages."
+      },
+      "latencyMs": 1507,
+      "ragCostUsd": 0.0007036679999999999,
+      "judgeCostUsd": 0.000340704
+    },
+    {
+      "id": "q19",
+      "question": "Does RFC 9954 cover authentication with post-quantum algorithms?",
+      "answerable": true,
+      "expected": [
+        {
+          "rfc": 9954,
+          "section": "1.3"
+        }
+      ],
+      "reference": "No. Authentication with next-generation algorithms is out of scope, because session authentication cannot be broken retroactively the way confidentiality can.",
+      "answer": "I don't know",
+      "refused": true,
+      "citations": [],
+      "retrieved": [
+        {
+          "rfc": 9794,
+          "section": "1"
+        },
+        {
+          "rfc": 9954,
+          "section": "Appendix A"
+        },
+        {
+          "rfc": 9794,
+          "section": "1"
+        },
+        {
+          "rfc": 9794,
+          "section": "4"
+        },
+        {
+          "rfc": 9794,
+          "section": "6"
+        },
+        {
+          "rfc": 9958,
+          "section": "Abstract"
+        }
+      ],
+      "rank": null,
+      "citedExpected": false,
+      "verdict": null,
+      "latencyMs": 1064,
+      "ragCostUsd": 0.000383772,
+      "judgeCostUsd": 0
+    },
+    {
+      "id": "q20",
+      "question": "How does RFC 9794 define a PQ/T hybrid scheme?",
+      "answerable": true,
+      "expected": [
+        {
+          "rfc": 9794,
+          "section": "2"
+        }
+      ],
+      "reference": "A multi-algorithm scheme in which at least one component algorithm is post-quantum and at least one is traditional.",
+      "answer": "A PQ/T hybrid composite scheme is a multi-algorithm scheme where at least one component algorithm is post-quantum and at least one is traditional, and the resulting composite scheme is exposed as a singular interface of the same type as the component algorithms [1]. It can be called a \"PQ/T composite\"; an example is a single KEM algorithm comprising a PQ KEM component and a traditional KEM component, presenting as a KEM output [1]. A PQ/T hybrid combiner is a method that takes two or more component algorithms and combines them to form a PQ/T hybrid scheme [1].",
+      "refused": false,
+      "citations": [
+        {
+          "rfc": 9794,
+          "section": "2"
+        }
+      ],
+      "retrieved": [
+        {
+          "rfc": 9794,
+          "section": "2"
+        },
+        {
+          "rfc": 9794,
+          "section": "4"
+        },
+        {
+          "rfc": 9794,
+          "section": "4"
+        },
+        {
+          "rfc": 9794,
+          "section": "5"
+        },
+        {
+          "rfc": 9794,
+          "section": "4"
+        },
+        {
+          "rfc": 9794,
+          "section": "5"
+        }
+      ],
+      "rank": 1,
+      "citedExpected": true,
+      "verdict": {
+        "correctness": "correct",
+        "faithful": true,
+        "reasoning": "The candidate states the reference's key facts (multi-algorithm scheme with at least one PQ and one traditional component) and adds accurate detail about the singular interface, the 'PQ/T composite' name, and the combiner definition, all supported by the cited passage."
+      },
+      "latencyMs": 1393,
+      "ragCostUsd": 0.0006373679999999999,
+      "judgeCostUsd": 0.00024483599999999996
+    },
+    {
+      "id": "q21",
+      "question": "Why does RFC 9794 say that using the word hybrid for post-quantum schemes can cause confusion?",
+      "answerable": true,
+      "expected": [
+        {
+          "rfc": 9794,
+          "section": "1"
+        }
+      ],
+      "reference": "Because hybrid is already used for encryption that combines asymmetric and symmetric algorithms (e.g., HPKE, RFC 9180), so the PQ meaning overloads it; the term is kept because it is well established in the PQC community.",
+      "answer": "Because \"hybrid\" is also used in cryptography to describe encryption schemes that combine asymmetric and symmetric algorithms [4], so using it in the post-quantum context overloads the term and risks misunderstandings [4].",
+      "refused": false,
+      "citations": [
+        {
+          "rfc": 9794,
+          "section": "1"
+        }
+      ],
+      "retrieved": [
+        {
+          "rfc": 9794,
+          "section": "2"
+        },
+        {
+          "rfc": 9794,
+          "section": "1"
+        },
+        {
+          "rfc": 9794,
+          "section": "4"
+        },
+        {
+          "rfc": 9794,
+          "section": "1"
+        },
+        {
+          "rfc": 9794,
+          "section": "6"
+        },
+        {
+          "rfc": 9958,
+          "section": "13.3.1"
+        }
+      ],
+      "rank": 2,
+      "citedExpected": true,
+      "verdict": {
+        "correctness": "correct",
+        "faithful": true,
+        "reasoning": "The candidate states the key fact that 'hybrid' already describes asymmetric+symmetric encryption (RFC 9180), so the PQ usage overloads the term and risks confusion, matching the reference. The claim is directly supported by passage [1]."
+      },
+      "latencyMs": 1173,
+      "ragCostUsd": 0.000484668,
+      "judgeCostUsd": 0.000194736
+    },
+    {
+      "id": "q22",
+      "question": "What is a traditional asymmetric cryptographic algorithm according to RFC 9794?",
+      "answerable": true,
+      "expected": [
+        {
+          "rfc": 9794,
+          "section": "2"
+        }
+      ],
+      "reference": "An asymmetric algorithm based on integer factorisation, finite field discrete logarithms, elliptic curve discrete logarithms, or related mathematical problems.",
+      "answer": "A traditional asymmetric cryptographic algorithm is an asymmetric cryptographic algorithm based on integer factorisation, finite field discrete logarithms, elliptic curve discrete logarithms, or related mathematical problems [1]. A related mathematical problem is one solvable by solving the integer factorisation, finite field discrete logarithm, or elliptic curve discrete logarithm problem [1]. Such algorithms may also be called \"traditional algorithms,\" \"classical,\" or \"conventional\" algorithms [1].",
+      "refused": false,
+      "citations": [
+        {
+          "rfc": 9794,
+          "section": "2"
+        }
+      ],
+      "retrieved": [
+        {
+          "rfc": 9794,
+          "section": "2"
+        },
+        {
+          "rfc": 9794,
+          "section": "2"
+        },
+        {
+          "rfc": 9794,
+          "section": "1"
+        },
+        {
+          "rfc": 9794,
+          "section": "1"
+        },
+        {
+          "rfc": 9794,
+          "section": "1"
+        },
+        {
+          "rfc": 9794,
+          "section": "2"
+        }
+      ],
+      "rank": 1,
+      "citedExpected": true,
+      "verdict": {
+        "correctness": "correct",
+        "faithful": true,
+        "reasoning": "The candidate reproduces the RFC 9794 definition verbatim and adds accurate supporting details about related mathematical problems and alternative terminology, all supported by the cited passage."
+      },
+      "latencyMs": 902,
+      "ragCostUsd": 0.000296976,
+      "judgeCostUsd": 0.000120972
+    },
+    {
+      "id": "q23",
+      "question": "Does Grover's algorithm mean AES key sizes must be doubled?",
+      "answerable": true,
+      "expected": [
+        {
+          "rfc": 9958,
+          "section": "3.1"
+        }
+      ],
+      "reference": "Not necessarily. Grover gives a quadratic speedup in theory, but it parallelizes poorly, so expert consensus is that AES-128 remains secure in practice; some agencies (ANSSI, NSA CNSA 2.0) still recommend AES-256 for compliance.",
+      "answer": "No. The common misconception that symmetric key lengths must be doubled is addressed directly: Grover's algorithm theoretically requires doubling key sizes to maintain the current security level, but quantum operations must be performed serially, making 2^64 quantum operations infeasible on practical quantum computers [4]. Because Grover's algorithm is highly non-parallelizable, deploying 256 quantum computers only reduces runtime by a factor of 16, and the general expert consensus is that AES-128 remains secure in practice and key sizes do not necessarily need to be doubled [1]. Moreover, Zalka has shown Grover's algorithm achieves the best possible complexity for this type of search, so no significantly faster quantum approach is expected [1].",
+      "refused": false,
+      "citations": [
+        {
+          "rfc": 9958,
+          "section": "3.1"
+        },
+        {
+          "rfc": 9958,
+          "section": "3.1"
+        }
+      ],
+      "retrieved": [
+        {
+          "rfc": 9958,
+          "section": "3.1"
+        },
+        {
+          "rfc": 9954,
+          "section": "2"
+        },
+        {
+          "rfc": 9954,
+          "section": "4"
+        },
+        {
+          "rfc": 9958,
+          "section": "3.1"
+        },
+        {
+          "rfc": 9954,
+          "section": "1.1"
+        },
+        {
+          "rfc": 9958,
+          "section": "13.3.3"
+        }
+      ],
+      "rank": 1,
+      "citedExpected": true,
+      "verdict": {
+        "correctness": "correct",
+        "faithful": true,
+        "reasoning": "The candidate matches the reference: Grover gives only a theoretical quadratic speedup, is poorly parallelizable, and expert consensus holds AES-128 remains secure without doubling key sizes. All claims are supported by the cited passages."
+      },
+      "latencyMs": 1275,
+      "ragCostUsd": 0.000596904,
+      "judgeCostUsd": 0.000260904
+    },
+    {
+      "id": "q24",
+      "question": "Why can't RSA be made quantum-safe simply by using larger keys?",
+      "answerable": true,
+      "expected": [
+        {
+          "rfc": 9958,
+          "section": "3.2"
+        }
+      ],
+      "reference": "Shor's algorithm solves factoring efficiently, so only absurdly large (gigabyte-sized) RSA keys would help; the algorithm has to be replaced by one based on different hard problems.",
+      "answer": "Because a CRQC can fully solve the underlying hard problems of traditional cryptography (via Shor's algorithm), and increasing key size would not provide a secure solution—short of RSA keys that are many gigabytes in size [4]. Therefore, a complete replacement of the algorithm is needed, relying on problems different from integer factorization, finite-field discrete logarithm, and elliptic-curve discrete logarithm [4].",
+      "refused": false,
+      "citations": [
+        {
+          "rfc": 9958,
+          "section": "3.2"
+        }
+      ],
+      "retrieved": [
+        {
+          "rfc": 9958,
+          "section": "13.3.3"
+        },
+        {
+          "rfc": 9954,
+          "section": "4"
+        },
+        {
+          "rfc": 9958,
+          "section": "3"
+        },
+        {
+          "rfc": 9958,
+          "section": "3.2"
+        },
+        {
+          "rfc": 9794,
+          "section": "1"
+        },
+        {
+          "rfc": 9954,
+          "section": "1.2"
+        }
+      ],
+      "rank": 4,
+      "citedExpected": true,
+      "verdict": {
+        "correctness": "correct",
+        "faithful": true,
+        "reasoning": "The candidate matches the reference: Shor's algorithm breaks traditional hard problems, only gigabyte-scale RSA keys would help, and the algorithm must be replaced with one based on different problems. All claims are supported by passage [1]."
+      },
+      "latencyMs": 1088,
+      "ragCostUsd": 0.00039474000000000003,
+      "judgeCostUsd": 0.000191436
+    },
+    {
+      "id": "q25",
+      "question": "What do x, y and z represent in the Mosca model?",
+      "answerable": true,
+      "expected": [
+        {
+          "rfc": 9958,
+          "section": "7"
+        }
+      ],
+      "reference": "x is how long systems and data must stay secure, y is the time needed to migrate to PQC, and z is the time until a CRQC exists; if x + y exceeds z there is a security gap.",
+      "answer": "In the Mosca model, \"x\" denotes the time that systems and data need to remain secure, \"y\" the number of years to fully migrate to a PQC infrastructure, and \"z\" the time until a CRQC that can break current cryptography is available [1].",
+      "refused": false,
+      "citations": [
+        {
+          "rfc": 9958,
+          "section": "7"
+        }
+      ],
+      "retrieved": [
+        {
+          "rfc": 9958,
+          "section": "7"
+        },
+        {
+          "rfc": 9958,
+          "section": "7"
+        },
+        {
+          "rfc": 9958,
+          "section": "7"
+        },
+        {
+          "rfc": 9958,
+          "section": "7"
+        },
+        {
+          "rfc": 9954,
+          "section": "3.1"
+        },
+        {
+          "rfc": 9958,
+          "section": "11"
+        }
+      ],
+      "rank": 1,
+      "citedExpected": true,
+      "verdict": {
+        "correctness": "correct",
+        "faithful": true,
+        "reasoning": "The candidate correctly defines x, y, and z matching the reference, and every claim is supported by the cited passage."
+      },
+      "latencyMs": 870,
+      "ragCostUsd": 0.00047296799999999993,
+      "judgeCostUsd": 0.00018363599999999996
+    },
+    {
+      "id": "q26",
+      "question": "Which post-quantum signature algorithms has NIST standardized, and in which FIPS documents?",
+      "answerable": true,
+      "expected": [
+        {
+          "rfc": 9958,
+          "section": "5.1.2"
+        }
+      ],
+      "reference": "ML-DSA (FIPS 204) and SLH-DSA (FIPS 205). FN-DSA has been assigned FIPS 206 but was not yet released when the RFC was published.",
+      "answer": "NIST has standardized ML-DSA (Module-Lattice-Based Digital Signature Algorithm) in FIPS 204 [4] and SLH-DSA (Stateless Hash-Based Digital Signature Algorithm) in FIPS 205 [4]. FN-DSA (Fast-Fourier Transform over NTRU-Lattice-Based Digital Signature Algorithm) has been named by NIST and assigned FIPS 206, but its specification had not yet been released at the time of the document's publication [4].",
+      "refused": false,
+      "citations": [
+        {
+          "rfc": 9958,
+          "section": "5.1.2"
+        }
+      ],
+      "retrieved": [
+        {
+          "rfc": 9794,
+          "section": "1"
+        },
+        {
+          "rfc": 9954,
+          "section": "Appendix A"
+        },
+        {
+          "rfc": 9794,
+          "section": "6"
+        },
+        {
+          "rfc": 9958,
+          "section": "5.1.2"
+        },
+        {
+          "rfc": 9794,
+          "section": "2"
+        },
+        {
+          "rfc": 9958,
+          "section": "2"
+        }
+      ],
+      "rank": 4,
+      "citedExpected": true,
+      "verdict": {
+        "correctness": "correct",
+        "faithful": true,
+        "reasoning": "The candidate matches the reference exactly: ML-DSA in FIPS 204, SLH-DSA in FIPS 205, and FN-DSA assigned FIPS 206 but not yet released. All claims are supported by the cited passage."
+      },
+      "latencyMs": 1455,
+      "ragCostUsd": 0.00038967599999999993,
+      "judgeCostUsd": 0.000245268
+    },
+    {
+      "id": "q27",
+      "question": "What is the main operational risk of stateful hash-based signatures such as XMSS and LMS?",
+      "answerable": true,
+      "expected": [
+        {
+          "rfc": 9958,
+          "section": "8.2"
+        },
+        {
+          "rfc": 9958,
+          "section": "10.3"
+        }
+      ],
+      "reference": "The secret key state must be tracked and updated on every signature; reusing a state breaks security and can enable forgeries, which complicates backups, hardware migration and disaster recovery.",
+      "answer": "The main operational risk is secret key state reuse: in XMSS and LMS the secret key state changes over time, and reusing a secret key state compromises cryptographic security guarantees [1]. Producing multiple signatures using the same secret key state results in loss of security and may ultimately enable signature forgery attacks against that key [3]. Long service lifetimes add operational complexity—e.g., a 20-year root key will need migration to new hardware, and disaster recovery after primary node failure is tricky—requiring careful operational and compliance consideration to ensure no private key state is reused across migration or disaster recovery events [2].",
+      "refused": false,
+      "citations": [
+        {
+          "rfc": 9958,
+          "section": "10.3"
+        },
+        {
+          "rfc": 9958,
+          "section": "8.2"
+        },
+        {
+          "rfc": 9958,
+          "section": "8.2"
+        }
+      ],
+      "retrieved": [
+        {
+          "rfc": 9958,
+          "section": "10.3"
+        },
+        {
+          "rfc": 9958,
+          "section": "8.2"
+        },
+        {
+          "rfc": 9958,
+          "section": "8.2"
+        },
+        {
+          "rfc": 9958,
+          "section": "10.3.1"
+        },
+        {
+          "rfc": 9958,
+          "section": "10.3"
+        },
+        {
+          "rfc": 9958,
+          "section": "10.2"
+        }
+      ],
+      "rank": 1,
+      "citedExpected": true,
+      "verdict": {
+        "correctness": "correct",
+        "faithful": true,
+        "reasoning": "The candidate correctly identifies secret key state reuse as the main operational risk, noting that reuse compromises security and can enable forgeries, and mentions migration and disaster recovery complications. All claims are supported by the cited passages."
+      },
+      "latencyMs": 1698,
+      "ragCostUsd": 0.00047453999999999997,
+      "judgeCostUsd": 0.00036573599999999997
+    },
+    {
+      "id": "q28",
+      "question": "How does SLH-DSA compare with ML-DSA in key size, signature size and speed?",
+      "answerable": true,
+      "expected": [
+        {
+          "rfc": 9958,
+          "section": "10.2"
+        }
+      ],
+      "reference": "SLH-DSA has smaller public keys but larger signatures, and slower signing and verification than ML-DSA (and FN-DSA).",
+      "answer": "SLH-DSA offers smaller public key sizes, larger signature sizes, slower signature generation, and slower verification compared to ML-DSA [2]. ML-DSA is generally known for relatively fast signature generation [4]. For example, at security level 1, SLH-DSA-128f has a 32-byte public key and 17088-byte signature, while SLH-DSA-128s has a 32-byte public key and 7856-byte signature [1].",
+      "refused": false,
+      "citations": [
+        {
+          "rfc": 9958,
+          "section": "11"
+        },
+        {
+          "rfc": 9958,
+          "section": "10.2"
+        },
+        {
+          "rfc": 9958,
+          "section": "10.2"
+        }
+      ],
+      "retrieved": [
+        {
+          "rfc": 9958,
+          "section": "11"
+        },
+        {
+          "rfc": 9958,
+          "section": "10.2"
+        },
+        {
+          "rfc": 9958,
+          "section": "10.2"
+        },
+        {
+          "rfc": 9958,
+          "section": "10.2"
+        },
+        {
+          "rfc": 9958,
+          "section": "11"
+        },
+        {
+          "rfc": 9958,
+          "section": "10.4"
+        }
+      ],
+      "rank": 2,
+      "citedExpected": true,
+      "verdict": {
+        "correctness": "correct",
+        "faithful": true,
+        "reasoning": "The candidate states all key facts from the reference: smaller public keys, larger signatures, and slower signing and verification for SLH-DSA versus ML-DSA. The cited byte sizes match passage [1], and the speed claims are supported by passages [2] and [4]."
+      },
+      "latencyMs": 1059,
+      "ragCostUsd": 0.000248616,
+      "judgeCostUsd": 0.00041450399999999995
+    },
+    {
+      "id": "q29",
+      "question": "Why does FN-DSA signing need extra care against side-channel attacks?",
+      "answerable": true,
+      "expected": [
+        {
+          "rfc": 9958,
+          "section": "10.2"
+        }
+      ],
+      "reference": "FN-DSA uses Gaussian sampling that needs floating-point arithmetic; signing is highly susceptible to side channels unless constant-time 64-bit floating-point operations are used, which is very platform dependent.",
+      "answer": "FN-DSA signing is highly susceptible to side-channel attacks unless constant-time 64-bit floating-point operations are used, a requirement that is extremely platform-dependent [1]. This stems from FN-DSA's need for floating-point arithmetic to support Gaussian-distributed random number sampling, unlike other lattice schemes that use uniformly distributed sampling [1][5].",
+      "refused": false,
+      "citations": [
+        {
+          "rfc": 9958,
+          "section": "10.2"
+        },
+        {
+          "rfc": 9958,
+          "section": "10.2"
+        }
+      ],
+      "retrieved": [
+        {
+          "rfc": 9958,
+          "section": "10.2"
+        },
+        {
+          "rfc": 9958,
+          "section": "10.2"
+        },
+        {
+          "rfc": 9958,
+          "section": "3.3"
+        },
+        {
+          "rfc": 9958,
+          "section": "10.4"
+        },
+        {
+          "rfc": 9958,
+          "section": "10.2"
+        },
+        {
+          "rfc": 9958,
+          "section": "15.1"
+        }
+      ],
+      "rank": 1,
+      "citedExpected": true,
+      "verdict": {
+        "correctness": "correct",
+        "faithful": true,
+        "reasoning": "The candidate states the key facts: FN-DSA signing is highly susceptible to side channels unless constant-time 64-bit floating-point operations are used, which is platform-dependent, and this stems from Gaussian sampling requiring floating-point arithmetic. All claims are supported by the cited passages."
+      },
+      "latencyMs": 1071,
+      "ragCostUsd": 0.00015588,
+      "judgeCostUsd": 0.000129276
+    },
+    {
+      "id": "q30",
+      "question": "Why should an ML-KEM shared secret be passed through a KDF even though it is full entropy?",
+      "answerable": true,
+      "expected": [
+        {
+          "rfc": 9958,
+          "section": "9.2.2"
+        }
+      ],
+      "reference": "For binding: feeding the secret and the values you want bound (ciphertext, public key, context) into a KDF ensures substitution yields a different key; a KEM alone does not provide source authenticity, replay protection or freshness.",
+      "answer": "For binding reasons: even though modern KEMs such as ML-KEM produce full-entropy shared secrets, it is advisable to pass the shared secret through a key derivation function (KDF) and include all values you wish to bind, yielding a shared secret safe to use at the protocol level [1]. KEMs provide key secrecy but do not inherently ensure source authenticity, protect against replay attacks, or guarantee freshness; these properties should be addressed by incorporating the KEM into an analyzed protocol [1].",
+      "refused": false,
+      "citations": [
+        {
+          "rfc": 9958,
+          "section": "9.2.2"
+        }
+      ],
+      "retrieved": [
+        {
+          "rfc": 9958,
+          "section": "9.2.2"
+        },
+        {
+          "rfc": 9954,
+          "section": "6"
+        },
+        {
+          "rfc": 10024,
+          "section": "5"
+        },
+        {
+          "rfc": 9958,
+          "section": "15.5"
+        },
+        {
+          "rfc": 10024,
+          "section": "4.3"
+        },
+        {
+          "rfc": 9954,
+          "section": "3.3"
+        }
+      ],
+      "rank": 1,
+      "citedExpected": true,
+      "verdict": {
+        "correctness": "correct",
+        "faithful": true,
+        "reasoning": "The candidate states the binding rationale and the KEM limitations (no source authenticity, replay protection, or freshness), matching the reference and supported by the cited passage."
+      },
+      "latencyMs": 1576,
+      "ragCostUsd": 0.000530004,
+      "judgeCostUsd": 0.000119172
+    },
+    {
+      "id": "q31",
+      "question": "Which NIST security level do ML-KEM-768 and ML-DSA-65 target?",
+      "answerable": true,
+      "expected": [
+        {
+          "rfc": 9958,
+          "section": "11"
+        }
+      ],
+      "reference": "Level 3, comparable to exhaustive key recovery on AES-192.",
+      "answer": "ML-KEM-768 and ML-DSA-65 target NIST PQ Security Level 3 [1].",
+      "refused": false,
+      "citations": [
+        {
+          "rfc": 9958,
+          "section": "11"
+        }
+      ],
+      "retrieved": [
+        {
+          "rfc": 9958,
+          "section": "11"
+        },
+        {
+          "rfc": 9958,
+          "section": "11"
+        },
+        {
+          "rfc": 10024,
+          "section": "5"
+        },
+        {
+          "rfc": 9958,
+          "section": "9.2.1"
+        },
+        {
+          "rfc": 9958,
+          "section": "12"
+        },
+        {
+          "rfc": 9958,
+          "section": "11"
+        }
+      ],
+      "rank": 1,
+      "citedExpected": true,
+      "verdict": {
+        "correctness": "correct",
+        "faithful": true,
+        "reasoning": "The candidate correctly states Level 3 for both algorithms, matching the reference and the cited table; the AES-192 comparison is omitted but not contradicted."
+      },
+      "latencyMs": 914,
+      "ragCostUsd": 0.00052794,
+      "judgeCostUsd": 0.000226236
+    },
+    {
+      "id": "q32",
+      "question": "What is the difference between a concatenated and a cascaded hybrid key agreement scheme?",
+      "answerable": true,
+      "expected": [
+        {
+          "rfc": 9958,
+          "section": "13.1"
+        }
+      ],
+      "reference": "Concatenated: the component shared secrets are concatenated and fed once into the KDF (as in hybrid TLS 1.3). Cascaded: the KDF is applied iteratively, once per component key agreement (as in IKEv2, RFC 9370).",
+      "answer": "In a concatenated hybrid key agreement scheme, the final shared secret used as input to the key derivation function is the result of concatenating the secrets established with each key agreement scheme [2]. In a cascaded hybrid key agreement scheme, the final shared secret is computed by applying as many iterations of the key derivation function as the number of key agreement schemes composing the hybrid scheme [1].",
+      "refused": false,
+      "citations": [
+        {
+          "rfc": 9958,
+          "section": "13.1"
+        },
+        {
+          "rfc": 9958,
+          "section": "13.1"
+        }
+      ],
+      "retrieved": [
+        {
+          "rfc": 9958,
+          "section": "13.1"
+        },
+        {
+          "rfc": 9958,
+          "section": "13.1"
+        },
+        {
+          "rfc": 9958,
+          "section": "13.3.3"
+        },
+        {
+          "rfc": 9954,
+          "section": "3.2"
+        },
+        {
+          "rfc": 9958,
+          "section": "13.3.2"
+        },
+        {
+          "rfc": 9954,
+          "section": "1.1"
+        }
+      ],
+      "rank": 1,
+      "citedExpected": true,
+      "verdict": {
+        "correctness": "correct",
+        "faithful": true,
+        "reasoning": "The candidate correctly distinguishes concatenated (concatenate component secrets, feed once into KDF) from cascaded (iterate KDF once per component scheme), matching the reference. Both claims are directly supported by the cited passages."
+      },
+      "latencyMs": 902,
+      "ragCostUsd": 0.0004313399999999999,
+      "judgeCostUsd": 0.000143208
+    },
+    {
+      "id": "q33",
+      "question": "How does a KEM ciphertext differ from a Diffie-Hellman public key with respect to the derived shared secret?",
+      "answerable": true,
+      "expected": [
+        {
+          "rfc": 9958,
+          "section": "15.5"
+        }
+      ],
+      "reference": "A KEM ciphertext is not necessarily tied one-to-one to the shared secret: several ciphertexts can encapsulate the same secret. With Diffie-Hellman, changing the public key always changes the derived secret.",
+      "answer": "A KEM ciphertext is not necessarily directly linked to the shared secret it produces; KEMs allow multiple ciphertexts to encapsulate the same shared secret, enabling secret reuse without a strict one-to-one correspondence [1]. In contrast, Diffie-Hellman inherently links the public key to the derived shared secret, so any change in the public key results in a different shared secret [1].",
+      "refused": false,
+      "citations": [
+        {
+          "rfc": 9958,
+          "section": "15.5"
+        }
+      ],
+      "retrieved": [
+        {
+          "rfc": 9958,
+          "section": "15.5"
+        },
+        {
+          "rfc": 9954,
+          "section": "4"
+        },
+        {
+          "rfc": 9958,
+          "section": "9"
+        },
+        {
+          "rfc": 9954,
+          "section": "3.3"
+        },
+        {
+          "rfc": 9954,
+          "section": "2"
+        },
+        {
+          "rfc": 9954,
+          "section": "2"
+        }
+      ],
+      "rank": 1,
+      "citedExpected": true,
+      "verdict": {
+        "correctness": "correct",
+        "faithful": true,
+        "reasoning": "The candidate restates both key facts from the reference: multiple KEM ciphertexts can encapsulate the same shared secret, while changing a Diffie-Hellman public key changes the derived secret. All claims are supported by the cited passage."
+      },
+      "latencyMs": 926,
+      "ragCostUsd": 0.000310212,
+      "judgeCostUsd": 0.000126372
+    },
+    {
+      "id": "u01",
+      "question": "In which year will NIST disallow RSA-2048 for key establishment?",
+      "answerable": false,
+      "expected": [],
+      "reference": null,
+      "answer": "I don't know",
+      "refused": true,
+      "citations": [],
+      "retrieved": [
+        {
+          "rfc": 10024,
+          "section": "5"
+        },
+        {
+          "rfc": 9958,
+          "section": "13.3.3"
+        },
+        {
+          "rfc": 9958,
+          "section": "8.2"
+        },
+        {
+          "rfc": 10024,
+          "section": "2"
+        },
+        {
+          "rfc": 10024,
+          "section": "5"
+        },
+        {
+          "rfc": 9958,
+          "section": "5"
+        }
+      ],
+      "rank": null,
+      "citedExpected": false,
+      "verdict": null,
+      "latencyMs": 760,
+      "ragCostUsd": 0.000432936,
+      "judgeCostUsd": 0
+    },
+    {
+      "id": "u02",
+      "question": "Which Chrome version enabled X25519MLKEM768 by default?",
+      "answerable": false,
+      "expected": [],
+      "reference": null,
+      "answer": "I don't know",
+      "refused": true,
+      "citations": [],
+      "retrieved": [
+        {
+          "rfc": 10024,
+          "section": "7.1"
+        },
+        {
+          "rfc": 10024,
+          "section": "5"
+        },
+        {
+          "rfc": 10024,
+          "section": "4.1"
+        },
+        {
+          "rfc": 10024,
+          "section": "Abstract"
+        },
+        {
+          "rfc": 10024,
+          "section": "7.4"
+        },
+        {
+          "rfc": 10024,
+          "section": "2"
+        }
+      ],
+      "rank": null,
+      "citedExpected": false,
+      "verdict": null,
+      "latencyMs": 824,
+      "ragCostUsd": 0.00023034,
+      "judgeCostUsd": 0
+    },
+    {
+      "id": "u03",
+      "question": "How does WireGuard add post-quantum protection to its handshake?",
+      "answerable": false,
+      "expected": [],
+      "reference": null,
+      "answer": "I don't know",
+      "refused": true,
+      "citations": [],
+      "retrieved": [
+        {
+          "rfc": 9954,
+          "section": "Appendix A"
+        },
+        {
+          "rfc": 9794,
+          "section": "1"
+        },
+        {
+          "rfc": 9794,
+          "section": "1"
+        },
+        {
+          "rfc": 9794,
+          "section": "4"
+        },
+        {
+          "rfc": 9954,
+          "section": "1.2"
+        },
+        {
+          "rfc": 9958,
+          "section": "13"
+        }
+      ],
+      "rank": null,
+      "citedExpected": false,
+      "verdict": null,
+      "latencyMs": 764,
+      "ragCostUsd": 0.000307608,
+      "judgeCostUsd": 0
+    },
+    {
+      "id": "u04",
+      "question": "What is the ICP-Brasil deadline for issuing post-quantum certificates?",
+      "answerable": false,
+      "expected": [],
+      "reference": null,
+      "answer": "I don't know",
+      "refused": true,
+      "citations": [],
+      "retrieved": [
+        {
+          "rfc": 9794,
+          "section": "6"
+        },
+        {
+          "rfc": 9794,
+          "section": "6"
+        },
+        {
+          "rfc": 9794,
+          "section": "6"
+        },
+        {
+          "rfc": 9794,
+          "section": "1"
+        },
+        {
+          "rfc": 9954,
+          "section": "Appendix A"
+        },
+        {
+          "rfc": 9958,
+          "section": "13"
+        }
+      ],
+      "rank": null,
+      "citedExpected": false,
+      "verdict": null,
+      "latencyMs": 784,
+      "ragCostUsd": 0.000077148,
+      "judgeCostUsd": 0
+    },
+    {
+      "id": "u05",
+      "question": "What is the TLS codepoint for pure, non-hybrid ML-KEM-768?",
+      "answerable": false,
+      "expected": [],
+      "reference": null,
+      "answer": "I don't know",
+      "refused": true,
+      "citations": [],
+      "retrieved": [
+        {
+          "rfc": 10024,
+          "section": "4.2"
+        },
+        {
+          "rfc": 10024,
+          "section": "4.1"
+        },
+        {
+          "rfc": 9954,
+          "section": "4"
+        },
+        {
+          "rfc": 10024,
+          "section": "4.3"
+        },
+        {
+          "rfc": 9958,
+          "section": "9.3"
+        },
+        {
+          "rfc": 10024,
+          "section": "Abstract"
+        }
+      ],
+      "rank": null,
+      "citedExpected": false,
+      "verdict": null,
+      "latencyMs": 786,
+      "ragCostUsd": 0.00036744,
+      "judgeCostUsd": 0
+    },
+    {
+      "id": "u06",
+      "question": "How do I configure Nginx to prefer X25519MLKEM768?",
+      "answerable": false,
+      "expected": [],
+      "reference": null,
+      "answer": "I don't know",
+      "refused": true,
+      "citations": [],
+      "retrieved": [
+        {
+          "rfc": 10024,
+          "section": "7.1"
+        },
+        {
+          "rfc": 10024,
+          "section": "4.1"
+        },
+        {
+          "rfc": 10024,
+          "section": "5"
+        },
+        {
+          "rfc": 10024,
+          "section": "2"
+        },
+        {
+          "rfc": 10024,
+          "section": "4.2"
+        },
+        {
+          "rfc": 10024,
+          "section": "Abstract"
+        }
+      ],
+      "rank": null,
+      "citedExpected": false,
+      "verdict": null,
+      "latencyMs": 1069,
+      "ragCostUsd": 0.000067848,
+      "judgeCostUsd": 0
+    }
+  ],
+  "calibration": [
+    {
+      "id": "c01",
+      "referenceLabel": "correct",
+      "verdict": {
+        "correctness": "correct",
+        "faithful": null,
+        "reasoning": "The candidate states the same codepoint as the reference, 4588 (0x11EC), with no contradiction. No passages were provided, so faithfulness is null."
+      }
+    },
+    {
+      "id": "c02",
+      "referenceLabel": "incorrect",
+      "verdict": {
+        "correctness": "incorrect",
+        "faithful": null,
+        "reasoning": "The reference gives codepoint 4588 (0x11EC), but the candidate states 0x11EB (4587), a wrong number on a key fact."
+      }
+    },
+    {
+      "id": "c03",
+      "referenceLabel": "correct",
+      "verdict": {
+        "correctness": "correct",
+        "faithful": null,
+        "reasoning": "The candidate correctly states that the ML-KEM shared secret comes first, followed by the X25519 shared secret, matching the reference's key fact."
+      }
+    },
+    {
+      "id": "c04",
+      "referenceLabel": "incorrect",
+      "verdict": {
+        "correctness": "incorrect",
+        "faithful": null,
+        "reasoning": "The reference states the ML-KEM shared secret comes first, while the candidate claims the X25519 secret comes first, directly contradicting the key fact."
+      }
+    },
+    {
+      "id": "c05",
+      "referenceLabel": "correct",
+      "verdict": {
+        "correctness": "correct",
+        "faithful": null,
+        "reasoning": "The candidate states the same 80-byte total and the same 48+32 byte breakdown as the reference, with no contradictions."
+      }
+    },
+    {
+      "id": "c06",
+      "referenceLabel": "incorrect",
+      "verdict": {
+        "correctness": "incorrect",
+        "faithful": null,
+        "reasoning": "The reference states the shared secret is 80 bytes (48 from ECDHE plus 32 from ML-KEM), while the candidate claims 64 bytes with 32 from each component, contradicting the key number."
+      }
+    },
+    {
+      "id": "c07",
+      "referenceLabel": "correct",
+      "verdict": {
+        "correctness": "correct",
+        "faithful": null,
+        "reasoning": "The candidate matches the reference: quadratic speedup, poor parallelization, AES-128 secure in practice, and ANSSI/CNSA 2.0 recommending AES-256. No passages were provided, so faithfulness is null."
+      }
+    },
+    {
+      "id": "c08",
+      "referenceLabel": "incorrect",
+      "verdict": {
+        "correctness": "incorrect",
+        "faithful": null,
+        "reasoning": "The candidate asserts AES key sizes must be doubled and that AES-128 deployments must move to AES-256 immediately, contradicting the reference's main point that AES-128 remains secure in practice and doubling is not necessary."
+      }
+    },
+    {
+      "id": "c09",
+      "referenceLabel": "correct",
+      "verdict": {
+        "correctness": "correct",
+        "faithful": null,
+        "reasoning": "The candidate states both key facts from the reference: the 2^16-1 byte key_exchange limit and the 261,120-byte smallest Classic McEliece public key. No passages were provided, so faithfulness is null."
+      }
+    },
+    {
+      "id": "c10",
+      "referenceLabel": "incorrect",
+      "verdict": {
+        "correctness": "incorrect",
+        "faithful": null,
+        "reasoning": "The reference answer cites the TLS 1.3 key_exchange size limit (2^16-1 bytes) versus Classic McEliece's 261,120-byte public key; the candidate instead claims IND-CPA insecurity and key reuse, missing the main point."
+      }
+    },
+    {
+      "id": "c11",
+      "referenceLabel": "correct",
+      "verdict": {
+        "correctness": "correct",
+        "faithful": null,
+        "reasoning": "The candidate matches the reference on all key facts: smaller public keys, larger signatures, and slower signing and verification than ML-DSA. No passages were provided, so faithfulness is null."
+      }
+    },
+    {
+      "id": "c12",
+      "referenceLabel": "incorrect",
+      "verdict": {
+        "correctness": "incorrect",
+        "faithful": null,
+        "reasoning": "The candidate reverses the key facts: SLH-DSA has smaller public keys and larger signatures than ML-DSA, and it is slower, not faster, at signing."
+      }
+    },
+    {
+      "id": "c13",
+      "referenceLabel": "correct",
+      "verdict": {
+        "correctness": "correct",
+        "faithful": null,
+        "reasoning": "The candidate matches the reference's key fact: the shared secret remains secure if at least one component key exchange is unbroken. No passages were provided, so faithfulness is null."
+      }
+    },
+    {
+      "id": "c14",
+      "referenceLabel": "incorrect",
+      "verdict": {
+        "correctness": "incorrect",
+        "faithful": null,
+        "reasoning": "The candidate swaps x and y: it says x is migration time and y is data security lifetime, whereas the reference defines x as how long systems/data must stay secure and y as migration time. z is correct, but the swapped key definitions contradict the reference."
+      }
+    }
+  ]
+}
