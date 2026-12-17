@@ -1,0 +1,32 @@
+{
+  "name": "rag-evals-harness",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Evaluation harness for a RAG API: retrieval hit@k/MRR, LLM-as-judge correctness and faithfulness, refusal checks",
+  "type": "module",
+  "license": "MIT",
+  "author": "Victor Calazans",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "eval": "tsx src/run.ts",
+    "test": "vitest run",
+    "typecheck": "tsc"
+  },
+  "packageManager": "pnpm@10.32.1",
+  "dependencies": {
+    "@ai-sdk/anthropic": "^4.0.122",
+    "@ai-sdk/deepseek": "^3.0.100",
+    "@ai-sdk/openai": "^4.0.137",
+    "@ai-sdk/openai-compatible": "^3.0.107",
+    "ai": "^7.1.9",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

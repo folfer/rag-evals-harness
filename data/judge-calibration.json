@@ -1,0 +1,16 @@
+[
+  { "id": "c01", "goldenId": "q01", "answer": "X25519MLKEM768 uses codepoint 4588 (0x11EC) [1].", "referenceLabel": "correct" },
+  { "id": "c02", "goldenId": "q01", "answer": "X25519MLKEM768 is registered as 0x11EB (4587) [1].", "referenceLabel": "incorrect" },
+  { "id": "c03", "goldenId": "q02", "answer": "The ML-KEM shared secret comes first, then the X25519 shared secret [1].", "referenceLabel": "correct" },
+  { "id": "c04", "goldenId": "q02", "answer": "As in every hybrid group, the X25519 (ECDHE) shared secret comes first and the ML-KEM secret second [1].", "referenceLabel": "incorrect" },
+  { "id": "c05", "goldenId": "q06", "answer": "It is 80 bytes: 48 bytes of ECDHE secret plus 32 bytes of ML-KEM secret [1].", "referenceLabel": "correct" },
+  { "id": "c06", "goldenId": "q06", "answer": "It is 64 bytes, 32 bytes from each component [1].", "referenceLabel": "incorrect" },
+  { "id": "c07", "goldenId": "q23", "answer": "No. Grover only gives a quadratic speedup and parallelizes poorly, so AES-128 is considered secure in practice, although ANSSI and NSA (CNSA 2.0) recommend AES-256 [1].", "referenceLabel": "correct" },
+  { "id": "c08", "goldenId": "q23", "answer": "Yes. Grover halves the effective key length, so every AES-128 deployment must move to AES-256 immediately [1].", "referenceLabel": "incorrect" },
+  { "id": "c09", "goldenId": "q16", "answer": "The TLS key_exchange field holds at most 2^16-1 bytes, while Classic McEliece's smallest public key is 261,120 bytes [1].", "referenceLabel": "correct" },
+  { "id": "c10", "goldenId": "q16", "answer": "Because Classic McEliece is only IND-CPA secure and would be broken by key reuse [1].", "referenceLabel": "incorrect" },
+  { "id": "c11", "goldenId": "q28", "answer": "SLH-DSA has smaller public keys but larger signatures and is slower to sign and verify than ML-DSA [1].", "referenceLabel": "correct" },
+  { "id": "c12", "goldenId": "q28", "answer": "SLH-DSA has larger public keys and smaller signatures than ML-DSA, and signs faster [1].", "referenceLabel": "incorrect" },
+  { "id": "c13", "goldenId": "q11", "answer": "To produce a shared secret that stays secure as long as at least one of the component key exchanges is unbroken [1].", "referenceLabel": "correct" },
+  { "id": "c14", "goldenId": "q25", "answer": "x is the time needed to migrate, y is how long data must remain secure, and z is the time until a CRQC exists [1].", "referenceLabel": "incorrect" }
+]
