@@ -1,0 +1,36 @@
+name: Eval (manual)
+
+# Runs the full golden set against a deployed RAG API and the LLM judge.
+# Needs: repository secret DEEPSEEK_API_KEY, and a reachable RAG API URL.
+# Not run on push/PR on purpose: it costs money and depends on a live service.
+on:
+  workflow_dispatch:
+    inputs:
+      rag_api_url:
+        description: Base URL of the RAG API (must expose POST /ask)
+        required: true
+      limit:
+        description: Only run the first N golden questions (empty = all)
+        required: false
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm eval
+        env:
+          RAG_API_URL: ${{ inputs.rag_api_url }}
+          EVAL_LIMIT: ${{ inputs.limit }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+      - run: cat reports/latest.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eval-report
+          path: reports/
